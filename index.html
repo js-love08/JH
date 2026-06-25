@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>장흥 선교 노인정 사역 계획</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8F0;
+    --peach:#FFE7D6;
+    --peach-deep:#FFD3BC;
+    --coral:#F4856A;
+    --coral-soft:#FFB5A0;
+    --sun:#FFCF5C;
+    --sprout:#8FB97E;
+    --sprout-soft:#C5DDB8;
+    --sky:#A9D3E0;
+    --brown:#6B5443;
+    --brown-soft:#9A8270;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans KR',sans-serif;
+    background:var(--cream);
+    color:var(--brown);
+    line-height:1.75;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--coral-soft);color:#fff;}
+
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px;}
+
+  /* ===== 떠다니는 배경 장식 ===== */
+  .deco{position:fixed;pointer-events:none;opacity:.5;z-index:0;}
+  .deco.d1{top:8%;left:4%;font-size:2rem;animation:float 6s ease-in-out infinite;}
+  .deco.d2{top:22%;right:6%;font-size:2.4rem;animation:float 7s ease-in-out infinite .5s;}
+  .deco.d3{top:55%;left:3%;font-size:1.8rem;animation:float 5.5s ease-in-out infinite 1s;}
+  .deco.d4{top:78%;right:5%;font-size:2.2rem;animation:float 6.5s ease-in-out infinite .8s;}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-5deg);}50%{transform:translateY(-18px) rotate(8deg);}}
+
+  /* ===== 히어로 ===== */
+  header{position:relative;text-align:center;padding:70px 20px 40px;z-index:1;}
+  .seed-badge{
+    display:inline-flex;align-items:center;gap:7px;
+    background:#fff;border:2.5px solid var(--sprout-soft);
+    padding:7px 18px;border-radius:999px;
+    font-family:'Noto Sans KR',sans-serif;font-weight:700;color:var(--sprout);
+    font-size:1rem;box-shadow:0 6px 0 var(--sprout-soft);
+    margin-bottom:26px;
+  }
+  h1{
+    font-family:'Jua',sans-serif;font-weight:400;
+    font-size:clamp(2.3rem,7vw,3.6rem);
+    color:var(--coral);line-height:1.25;letter-spacing:-1px;
+  }
+  h1 .sub-line{display:block;color:var(--brown);font-size:.6em;margin-top:6px;}
+  .hero-quote{
+    margin-top:22px;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:1.35rem;
+    color:var(--brown-soft);
+  }
+  .hero-quote b{color:var(--coral);}
+
+  /* ===== 정보 칩 ===== */
+  .info-row{
+    display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:14px;
+    margin:38px auto 10px;
+  }
+  .chip{
+    flex:1 1 170px;max-width:220px;
+    background:#fff;border-radius:24px;padding:16px 22px;
+    box-shadow:0 8px 0 var(--peach-deep);text-align:left;
+    transition:transform .2s;
+  }
+  .chip:hover{transform:translateY(-4px);}
+  .chip .ic{font-size:1.6rem;}
+  .chip .lab{font-family:'Noto Sans KR',sans-serif;font-weight:700;color:var(--coral);font-size:.95rem;}
+  .chip .val{font-family:'Jua',sans-serif;color:var(--brown);font-size:1.15rem;}
+
+  /* ===== 타임라인(새싹 줄기) ===== */
+  .timeline{position:relative;padding:50px 0 30px;z-index:1;}
+  .timeline::before{
+    content:"";position:absolute;left:34px;top:0;bottom:60px;width:5px;
+    background:repeating-linear-gradient(var(--sprout) 0 14px,transparent 14px 26px);
+    border-radius:5px;
+  }
+  @media(max-width:560px){.timeline::before{left:26px;}}
+
+  .step{position:relative;padding-left:80px;margin-bottom:30px;}
+  @media(max-width:560px){.step{padding-left:62px;}}
+
+  .num{
+    position:absolute;left:8px;top:6px;width:54px;height:54px;
+    background:var(--coral);color:#fff;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Jua',sans-serif;font-size:1.5rem;
+    box-shadow:0 6px 0 #d96a51;border:4px solid var(--cream);z-index:2;
+  }
+  @media(max-width:560px){.num{width:44px;height:44px;left:4px;font-size:1.2rem;}}
+
+  .card{
+    background:#fff;border-radius:26px;padding:24px 26px;
+    box-shadow:0 10px 24px rgba(180,120,90,.12);
+    border:2px solid var(--peach);
+  }
+  .card-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:6px;}
+  .card-title{font-family:'Jua',sans-serif;font-size:1.45rem;color:var(--brown);}
+  .tag{
+    font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:.9rem;
+    background:var(--sun);color:#7a5a16;padding:3px 12px;border-radius:999px;
+  }
+  .tag.who{background:var(--sprout-soft);color:#46673a;}
+  .card p{margin-top:8px;}
+  .card ul{margin:10px 0 0 4px;list-style:none;}
+  .card li{position:relative;padding-left:24px;margin-bottom:7px;}
+  .card li::before{content:"🌱";position:absolute;left:0;top:0;font-size:.95rem;}
+  .card li.dot::before{content:"🍓";}
+
+  /* 멘트 말풍선 */
+  .speech{
+    margin-top:14px;background:var(--peach);border-radius:20px 20px 20px 6px;
+    padding:16px 18px;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:1.12rem;
+    color:var(--brown);position:relative;line-height:1.7;
+  }
+  .speech::before{
+    content:"💬";position:absolute;top:-14px;left:14px;font-size:1.5rem;
+  }
+  .speech.warm{background:var(--sprout-soft);border-radius:20px 20px 6px 20px;}
+
+  .mini{
+    display:inline-block;background:var(--cream);border:2px dashed var(--coral-soft);
+    border-radius:14px;padding:5px 12px;margin:6px 6px 0 0;
+    font-family:'Noto Sans KR',sans-serif;font-weight:700;color:var(--coral);font-size:.95rem;
+  }
+  .gift{font-family:'Noto Sans KR',sans-serif;font-weight:700;color:var(--sprout);}
+
+  /* ===== 마무리 ===== */
+  footer{
+    text-align:center;padding:40px 20px 70px;position:relative;z-index:1;
+  }
+  .pray{
+    background:var(--sprout-soft);border:2px solid var(--sprout);
+    border-radius:30px;padding:30px 26px;
+    font-family:'Jua',sans-serif;font-size:1.35rem;line-height:1.7;
+    color:#3f5e34;box-shadow:0 10px 0 #b2cfa3;
+  }
+  .ending{
+    background:linear-gradient(135deg,var(--coral) 0%,var(--coral-soft) 100%);
+    color:#fff;border-radius:34px;padding:40px 28px;
+    box-shadow:0 14px 0 #e07a60;
+  }
+  .ending .heart{font-size:2.4rem;}
+  .ending h2{font-family:'Jua',sans-serif;font-size:1.8rem;margin:10px 0;}
+  .ending p{font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:1.25rem;opacity:.95;}
+  .ground{
+    margin-top:30px;font-family:'Noto Sans KR',sans-serif;font-weight:700;
+    color:var(--sprout);font-size:1.1rem;
+  }
+
+  /* 스크롤 등장 */
+  .reveal{opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.8,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .deco{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<span class="deco d1">🌷</span>
+<span class="deco d2">☀️</span>
+<span class="deco d3">🌱</span>
+<span class="deco d4">💗</span>
+
+<header>
+  <div class="wrap">
+    <span class="seed-badge">🌱 하늘씨앗교회 - 회진교회</span>
+    <h1>장흥 선교 노인정 사역</h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="timeline">
+
+    <!-- 1 -->
+    <section class="step reveal">
+      <div class="num">1</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">오프닝 인사</span>
+          <span class="tag">1분</span>
+          <span class="tag who">이재신</span>
+        </div>
+        <ul>
+          <li>선교대원 한 명씩 이름을 소개해요.</li>
+          <li>반가운 인사 + 오늘 할 활동(게임·이야기·말씀) 소개</li>
+          <li>찬양 율동(전체)으로 자연스럽게 연결</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="step reveal">
+      <div class="num">2</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">찬양 율동 🎵</span>
+          <span class="tag">3분</span>
+          <span class="tag who">전체</span>
+        </div>
+        <ul>
+          <li>선교대원 전원이 신나게 예수님 찬양을 큰 소리로 부르며 율동해요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="step reveal">
+      <div class="num">3</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">레크레이션 🎈</span>
+          <span class="tag">6분</span>
+          <span class="tag who">김신애 · 이재신</span>
+        </div>
+
+        <p><b>1) 손가락 접기 게임</b> <span class="mini">3분</span></p>
+        <ul>
+          <li>오른손을 펴고 해당되는 항목에 손가락을 접어요.</li>
+          <li class="dot">자녀 한 분 / 두 분 / 세 분 / 네 분 / 다섯 분 이상</li>
+        </ul>
+        <p style="margin-top:10px;"><span class="gift">🎁 “수고했상” 선물 전달</span></p>
+
+        <ul style="margin-top:10px;">
+          <li class="dot">노인정 친구에 대한 질문</li>
+          <li>모두 참여 가능 — 자녀·손주 없으신 분도 소외되지 않게 💛</li>
+          <li>“노인정 친밀한 관계도 가족이 될 수 있다”는 메시지와 자연스럽게 연결</li>
+        </ul>
+
+        <p style="margin-top:16px;"><b>2) 사랑전달 탁구공 게임</b> <span class="mini">3분</span></p>
+        <ul>
+          <li>팀을 두 개로 나누어, 옆 사람에게 예수님의 사랑(탁구공)을 종이컵으로 전달해요 🏓</li>
+          <li class="dot">10개를 먼저 옮긴 팀이 승리!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="step reveal">
+      <div class="num">4</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">가족 메시지 전달 💌</span>
+          <span class="tag">3분</span>
+          <span class="tag who">이나혜 전도사님</span>
+        </div>
+        <p>작은 천국인 가정, 노인정처럼 매일 보는 친밀한 관계도 가족이 될 수 있어요.
+          나를 사랑하시는 예수님을 만나면 진짜 천국에서 행복하게 지낼 수 있다는 메시지를 전해요.</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="step reveal">
+      <div class="num">5</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">말씀 전도 📖</span>
+          <span class="tag">7분</span>
+          <span class="tag who">박영현</span>
+        </div>
+        <ul>
+          <li>브릿지 전도</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="step reveal">
+      <div class="num">6</div>
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">권면 및 마무리 🌈</span>
+          <span class="tag">3분</span>
+          <span class="tag who">이나혜 전도사님</span>
+        </div>
+        <ul>
+          <li>장흥 회진교회 신앙생활 권면</li>
+          <li class="dot">선물 전달 🎁</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap reveal">
+    <div class="pray">
+      🌱 노인정에 뿌려진 복음의 씨앗이<br>자라나 열매 맺기를 기도합니다! 🙏
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
